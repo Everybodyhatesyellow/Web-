@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uni-Bridge Pathways - University Admission Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: white;
+    min-height: 100vh;
+        }
+
+        nav {
+            background: linear-gradient(135deg,#1a3c5e,#2c5a7a);
+            padding: 12px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            border-bottom: 3px solid #ffd700;
+        }
+
+        .nav-brand {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #ffd700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-brand img {
+            height: 40px;
+            width: auto;
+            border-radius: 8px;
+        }
+
+        .nav-links button {
+            background: #ffd700;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 30px;
+            color: #1a3c5e;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+        }
+
+        .nav-links button:hover {
+            background: #ffffff;
+            color: #1a3c5e;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .main-content {
+            margin-top: 80px;
+            padding: 20px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #1a3c5e, #2c5a7a);
+            border-radius: 20px;
+            padding: 60px 40px;
+            margin-bottom: 50px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-top: 5px solid #ffd700;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: #ffd700;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #ffd700;
+            color: #333;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 12px 30px;
+            border: 2px solid white;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #1a3c5e;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 15px;
+            background: linear-gradient(135deg, #1a3c5e, #2c5a7a);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .feature-icon::before {
+            content: '';
+            width: 24px;
+            height: 24px;
+            border: 2px solid #ffd700;
+            border-radius: 4px;
+        }
+
+        .feature-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .how-it-works {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 50px;
+        }
+
+        .how-it-works .section-title {
+            color: #333;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            padding: 20px;
+            min-width: 150px;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: #1a3c5e;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .step-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 15px;
+            background: #f8f9fa;
+            border: 2px solid #1a3c5e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .step-icon::after {
+            content: '';
+            width: 16px;
+            height: 16px;
+            background: #1a3c5e;
+            border-radius: 50%;
+        }
+
+        .step h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            color: #666;
+        }
+
+        .step-arrow {
+            font-size: 2rem;
+            color: #1a3c5e;
+        }
+
+        .universities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .uni-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .uni-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .uni-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            background: #f8f9fa;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #1a3c5e;
+        }
+        .uni-logo img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .uni-card h3 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .uni-card p {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .uni-rank {
+            display: inline-block;
+            background: #1a3c5e;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin-bottom: 25px;
+    border: 1px solid #eee;
+}
+
+nav {
+    background: white;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.feature-card {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+}
+
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .quote {
+            font-size: 3rem;
+            color: #1a3c5e;
+            font-weight: bold;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-card p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-style: italic;
+            padding-left: 20px;
+        }
+
+        .student-info {
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .student-info strong {
+            color: #333;
+            display: block;
+        }
+
+        .student-info span {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #1a3c5e, #2c5a7a);
+            border-radius: 20px;
+            padding: 60px;
+            text-align: center;
+            color: white;
+            border-top: 5px solid #ffd700;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .btn-primary-large {
+            background: #ffd700;
+            color: #333;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .btn-primary-large:hover {
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .steps-container {
+                flex-direction: column;
+            }
+            
+            .step-arrow {
+                transform: rotate(90deg);
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .main-content {
+                margin-top: 120px;
+            }
+            
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-brand" onclick="location.href='landing_page.html'"><img src="logo2.png" alt="UniApply Logo" width="100" >  </div>
+        <div class="nav-links">
+            <button onclick="location.href='login.php'">Login</button>
+            <button onclick="location.href='register.php'">Register</button>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Your Journey to <span class="highlight">University</span> Starts Here</h1>
+                <h2 class="hero-title"><span class="highlight">APPLY</span>.<span class="highlight">CONNECT</span>.<span class="highlight">SUCCEED</span></h2>
+                <p class="hero-subtitle">Join thousands of students who have found their dream university through Uni-Bridge Pathways. Simple, fast, and completely free!</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="location.href='register.php'">Get Started Free</button>
+                    <button class="btn-secondary" onclick="location.href='login.php'">Sign In</button>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Partner Universities</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">10k+</div>
+                    <div class="stat-label">Students Admitted</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Success Rate</div>
+                </div>
+            </div>
+        </div>
+
+        
+        <h2 class="section-title">Why Choose <span class="highlight">Uni-Bridge Pathways?</span></h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #1a3c5e, #2c5a7a);"></div>
+                <h3>Easy Application</h3>
+                <p>Fill out one comprehensive application and apply to multiple universities with just a few clicks.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #28a745, #20c997);"></div>
+                <h3>Fast Processing</h3>
+                <p>Get admission decisions quickly. Our streamlined process reduces waiting time significantly.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #ffc107, #fd7e14);"></div>
+                <h3>Smart Matching</h3>
+                <p>Our system matches your profile with the best-fit universities based on your marks and interests.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #6c757d, #495057);"></div>
+                <h3>Secure & Safe</h3>
+                <p>Your personal information is encrypted and protected with industry-standard security.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #17a2b8, #138496);"></div>
+                <h3>Track Status</h3>
+                <p>Real-time application tracking. Know exactly where your application stands at any moment.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #6610f2, #6f42c1);"></div>
+                <h3>24/7 Support</h3>
+                <p>Our dedicated support team is always here to help you with any questions.</p>
+            </div>
+        </div>
+
+        
+        <div class="how-it-works">
+            <h2 class="section-title">How <span class="highlight">It Works</span></h2>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-icon"></div>
+                    <h3>Create Account</h3>
+                    <p>Sign up with your email and basic information to get started.</p>
+                </div>
+                <div class="step-arrow">&#8594;</div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-icon"></div>
+                    <h3>Submit Application</h3>
+                    <p>Fill in your personal details, academic marks, and choose your preferred course.</p>
+                </div>
+                <div class="step-arrow">&#8594;</div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-icon"></div>
+                    <h3>Wait for Review</h3>
+                    <p>Our admin team reviews your application against university requirements.</p>
+                </div>
+                <div class="step-arrow">&#8594;</div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-icon"></div>
+                    <h3>Get Admitted</h3>
+                    <p>Receive your admission decision and begin your university journey.</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <h2 class="section-title">Top <span class="highlight">Partner Universities</span></h2>
+        <div class="universities-grid">
+            <div class="uni-card">
+                <div class="uni-logo"><img src="uz.jpg" alt="University of Zambia Logo" width="100"></div>
+                <h3>University of Zambia</h3>
+                <p>Lusaka, Zambia</p>
+                <span class="uni-rank">#1 Rank</span>
+            </div>
+            <div class="uni-card">
+                <div class="uni-logo"><img src="unilus.jpg" alt="University of Lusaka Logo" width="100"></div>
+                <h3>University of Lusaka</h3>
+                <p>Lusaka, Zambia</p>
+                <span class="uni-rank">#2 Rank</span>
+            </div>
+            <div class="uni-card">
+                <div class="uni-logo"><img src="eden.jpg" alt="EDEN University Logo" width="100"></div>
+                <h3>EDEN University</h3>
+                <p>Lusaka, Zambia</p>
+                <span class="uni-rank">#3 Rank</span>
+            </div>
+            <div class="uni-card">
+                <div class="uni-logo"><img src="zcas.jpg" alt="ZCAS University Logo" width="100"></div>
+                <h3>ZCAS University</h3>
+                <p>Lusaka, Zambia</p>
+                <span class="uni-rank">#4 Rank</span>
+            </div>
+        </div>
+
+        
+        <h2 class="section-title">What Our <span class="highlight">Students Say</span></h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="quote">"</div>
+                <p>UNI-BRIDGE PATHWAYS made my university application process so smooth! I got accepted into my dream university within weeks.</p>
+                <div class="student-info">
+                    <strong>Sarah Johnson</strong>
+                    <span>Computer Science, University of Zambia</span>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="quote">"</div>
+                <p>The platform is very user-friendly. I could track my application status in real-time. Highly recommended!</p>
+                <div class="student-info">
+                    <strong>Michael Chen</strong>
+                    <span>Engineering,University of Zambia</span>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="quote">"</div>
+                <p>Thanks to UniApply, I found the perfect university that matched my academic profile and career goals.</p>
+                <div class="student-info">
+                    <strong>Emma Williams</strong>
+                    <span>Medicine,university of lusaka</span>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="cta-section">
+            <div class="cta-content">
+                <h2>Ready to Start Your Journey?</h2>
+                <p>Join thousands of successful students who found their path through UniApply</p>
+                <button class="btn-primary-large" onclick="location.href='register.php'">Create Free Account →</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .uni-card, .testimonial-card, .step').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
